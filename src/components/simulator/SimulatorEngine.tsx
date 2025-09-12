@@ -60,7 +60,7 @@ function Vehicle({ position, rotation, isActive, controls }: {
   position: THREE.Vector3; 
   rotation: THREE.Euler;
   isActive: boolean;
-  controls?: any;
+  controls?: Record<string, boolean>;
 }) {
   const meshRef = useRef<THREE.Group>(null);
   

@@ -42,7 +42,7 @@ export function useSimpleVehicle() {
     return false; // No collision
   }, [walls]);
 
-  const update = useCallback((controls: any, joystickData?: { angle: number; magnitude: number }) => {
+  const update = useCallback((controls: Record<string, boolean>, joystickData?: { angle: number; magnitude: number }) => {
     const deltaTime = 1/60;
     
     // Handle joystick "follow me" control

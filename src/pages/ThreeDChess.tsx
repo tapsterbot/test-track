@@ -37,11 +37,11 @@ export default function ThreeDChess() {
   const { isFullscreen, toggleFullscreen, isAvailable } = useFullscreen();
 
   const handleCameraRotateLeft = () => {
-    (window as any).rotateCameraLeft?.();
+    (window as unknown as { rotateCameraLeft?: () => void }).rotateCameraLeft?.();
   };
 
   const handleCameraRotateRight = () => {
-    (window as any).rotateCameraRight?.();
+    (window as unknown as { rotateCameraRight?: () => void }).rotateCameraRight?.();
   };
 
   const {
@@ -85,12 +85,12 @@ export default function ThreeDChess() {
     setClickedOnGameElement(false);
   };
 
-  const handleCanvasPointerDown = (event: any) => {
+  const handleCanvasPointerDown = (event: React.PointerEvent) => {
     setDragStart({ x: event.clientX || event.touches?.[0]?.clientX || 0, y: event.clientY || event.touches?.[0]?.clientY || 0 });
     setIsDragging(false);
   };
 
-  const handleCanvasPointerMove = (event: any) => {
+  const handleCanvasPointerMove = (event: React.PointerEvent) => {
     if (dragStart) {
       const currentX = event.clientX || event.touches?.[0]?.clientX || 0;
       const currentY = event.clientY || event.touches?.[0]?.clientY || 0;
@@ -131,7 +131,7 @@ export default function ThreeDChess() {
     }
   }, [isFullscreen, isGameActive]);
 
-  const handleSquareClick = (position: any) => {
+  const handleSquareClick = (position: Position) => {
     setClickedOnGameElement(true);
     disableKeyboardMode(); // Switch to mouse mode
     selectSquare(position);

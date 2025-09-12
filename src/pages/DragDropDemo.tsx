@@ -10,7 +10,7 @@ interface DraggableItem {
   id: string;
   name: string;
   type: 'entity' | 'anomaly' | 'artifact' | 'component';
-  icon: any;
+  icon: React.ComponentType;
 }
 
 const DragDropDemo = () => {

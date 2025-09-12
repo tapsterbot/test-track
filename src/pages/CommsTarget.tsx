@@ -10,7 +10,7 @@ interface MessageLog {
   timestamp: string;
   sender: string;
   type: string;
-  data: any;
+  data: unknown;
   direction: 'incoming' | 'outgoing';
 }
 

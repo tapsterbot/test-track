@@ -169,7 +169,7 @@ export function useChessKeyboard(
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isActive, lastKeyTime, moveCursor, selectCurrentSquare, clearSelection, onReset, onNewGame]);
+  }, [isActive, lastKeyTime, moveCursor, selectCurrentSquare, clearSelection, onReset, onNewGame, onCameraRotateLeft, onCameraRotateRight]);
 
   // Reset keyboard mode when mouse is used
   const disableKeyboardMode = useCallback(() => {
