@@ -122,10 +122,10 @@ export function useRaumschach() {
            pos.file >= 0 && pos.file < 5;
   };
 
-  const getPieceAt = (pos: Position): ChessPiece | null => {
+  const getPieceAt = useCallback((pos: Position): ChessPiece | null => {
     if (!isValidPosition(pos)) return null;
     return gameState.board[pos.level][pos.rank][pos.file];
-  };
+  }, [gameState.board]);
 
   const getValidMoves = useCallback((pos: Position): Position[] => {
     const piece = getPieceAt(pos);
@@ -208,7 +208,7 @@ export function useRaumschach() {
         addMovesInDirections(directions.triagonal);
         break;
 
-      case 'knight':
+      case 'knight': {
         // Knight makes L-shaped moves in 3D
         const knightMoves = [
           [2, 1, 0], [2, -1, 0], [-2, 1, 0], [-2, -1, 0],
@@ -233,8 +233,9 @@ export function useRaumschach() {
           }
         });
         break;
+      }
 
-      case 'pawn':
+      case 'pawn': {
         // Pawn movement - forward along rank dimension and vertically along level dimension
         const direction = piece.color === 'white' ? 1 : -1;
         console.log(`♟️ Calculating moves for ${piece.color} pawn at`, pos);
@@ -285,10 +286,11 @@ export function useRaumschach() {
           }
         });
         break;
+      }
     }
 
     return moves;
-  }, [gameState]);
+  }, [gameState, getPieceAt]);
 
   const selectSquare = useCallback((position: Position) => {
     // Handle invalid position (used for deselection via keyboard)
@@ -367,7 +369,8 @@ export function useRaumschach() {
       setSelectedPosition(position);
       setValidMoves(getValidMoves(position));
     }
-  }, [selectedPosition, validMoves, gameState, getValidMoves, gameSettings]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedPosition, validMoves, gameState, getValidMoves, gameSettings, getPieceAt]);
 
   const makeMove = useCallback((from: Position, to: Position) => {
     const newBoard = gameState.board.map(level => 

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -23,17 +23,7 @@ const DynamicDemo = () => {
   const [threatLevel, setThreatLevel] = useState(1);
   const [dynamicContent, setDynamicContent] = useState<string>("");
 
-  useEffect(() => {
-    let interval: NodeJS.Timeout;
-    if (isMonitoring) {
-      interval = setInterval(() => {
-        generateNewSignal();
-      }, 3000);
-    }
-    return () => clearInterval(interval);
-  }, [isMonitoring]);
-
-  const generateNewSignal = () => {
+  const generateNewSignal = useCallback(() => {
     const origins = ["Proxima Centauri", "Vega System", "Arcturus", "Betelgeuse", "Unknown Vector"];
     const newSignal: AlienSignal = {
       id: Math.random().toString(36).substr(2, 9),
@@ -54,7 +44,17 @@ const DynamicDemo = () => {
         variant: "destructive"
       });
     }
-  };
+  }, [threatLevel]);
+
+  useEffect(() => {
+    let interval: NodeJS.Timeout;
+    if (isMonitoring) {
+      interval = setInterval(() => {
+        generateNewSignal();
+      }, 3000);
+    }
+    return () => clearInterval(interval);
+  }, [isMonitoring, generateNewSignal]);
 
   const startMonitoring = () => {
     setIsMonitoring(true);

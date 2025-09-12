@@ -1,6 +1,7 @@
 import { useRef, useEffect, useState } from "react";
 import { Canvas, useFrame, useThree, ThreeEvent } from "@react-three/fiber";
 import { OrbitControls, Text } from "@react-three/drei";
+import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import * as THREE from "three";
 import { GameState, Position, ChessPiece } from "@/hooks/useRaumschach";
 
@@ -21,8 +22,8 @@ interface RaumschachBoardProps {
   validMoves: Position[];
   onSquareClick: (position: Position) => void;
   onCanvasClick?: () => void;
-  onCanvasPointerDown?: (event: any) => void;
-  onCanvasPointerMove?: (event: any) => void;
+  onCanvasPointerDown?: (event: React.PointerEvent) => void;
+  onCanvasPointerMove?: (event: React.PointerEvent) => void;
   onCanvasPointerUp?: () => void;
   isActive: boolean;
   currentPlayer: string;
@@ -150,7 +151,7 @@ function ChessPieceComponent({ piece, position, isSelected, boardPosition }: Che
     />
   );
 
-  const createMeshWithUserData = (geometryJsx: any, materialJsx: any, meshPosition?: [number, number, number]) => (
+  const createMeshWithUserData = (geometryJsx: React.ReactElement, materialJsx: React.ReactElement, meshPosition?: [number, number, number]) => (
     <mesh 
       ref={(mesh) => { if (mesh) addUserDataToMesh(mesh); }} 
       position={meshPosition}
@@ -381,7 +382,7 @@ function CameraControls({ isActive, onRotateLeft, onRotateRight, onAzimuthChange
   onAzimuthChange?: (azimuth: number) => void;
 }) {
   const { camera, gl, scene } = useThree();
-  const controlsRef = useRef<any>(null);
+  const controlsRef = useRef<OrbitControlsImpl | null>(null);
   
   // Track azimuth changes
   useEffect(() => {
@@ -399,7 +400,7 @@ function CameraControls({ isActive, onRotateLeft, onRotateRight, onAzimuthChange
   // Expose rotation functions
   useEffect(() => {
     if (onRotateLeft) {
-      (window as any).rotateCameraLeft = () => {
+      (window as unknown as { rotateCameraLeft: () => void }).rotateCameraLeft = () => {
         if (controlsRef.current) {
           const currentAzimuth = controlsRef.current.getAzimuthalAngle();
           controlsRef.current.setAzimuthalAngle(currentAzimuth - Math.PI / 4); // 45 degrees left
@@ -408,7 +409,7 @@ function CameraControls({ isActive, onRotateLeft, onRotateRight, onAzimuthChange
       };
     }
     if (onRotateRight) {
-      (window as any).rotateCameraRight = () => {
+      (window as unknown as { rotateCameraRight: () => void }).rotateCameraRight = () => {
         if (controlsRef.current) {
           const currentAzimuth = controlsRef.current.getAzimuthalAngle();
           controlsRef.current.setAzimuthalAngle(currentAzimuth + Math.PI / 4); // 45 degrees right
@@ -420,7 +421,7 @@ function CameraControls({ isActive, onRotateLeft, onRotateRight, onAzimuthChange
 
   // Expose enhanced focus on piece function
   useEffect(() => {
-    (window as any).focusOnPiece = (level: number | string, file: number | string, rank: number | string) => {
+    (window as unknown as { focusOnPiece: (level: number | string, file: number | string, rank: number | string) => void }).focusOnPiece = (level: number | string, file: number | string, rank: number | string) => {
       if (!controlsRef.current) {
         console.error('Camera controls not available');
         return;
@@ -763,7 +764,7 @@ function ClickHandler({ onSquareClick, isActive, isDragging }: { onSquareClick: 
       canvas.addEventListener('click', handleClick);
       return () => canvas.removeEventListener('click', handleClick);
     }
-  }, [camera, scene, raycaster, pointer, onSquareClick, isActive]);
+  }, [camera, scene, raycaster, pointer, onSquareClick, isActive, isDragging]);
 
   return null;
 }
@@ -832,8 +833,8 @@ function HoverHandler({
 
 function Scene({ gameState, selectedPosition, validMoves, onSquareClick, isActive, cursorPosition, isKeyboardMode, onMouseInteraction, onCameraAzimuthChange, isDragging }: Pick<RaumschachBoardProps, 'gameState' | 'selectedPosition' | 'validMoves' | 'onSquareClick' | 'isActive' | 'cursorPosition' | 'isKeyboardMode' | 'onMouseInteraction' | 'onCameraAzimuthChange' | 'isDragging'>) {
   const [hoveredPosition, setHoveredPosition] = useState<Position | null>(null);
-  const rotateLeft = () => (window as any).rotateCameraLeft?.();
-  const rotateRight = () => (window as any).rotateCameraRight?.();
+  const rotateLeft = () => (window as unknown as { rotateCameraLeft?: () => void }).rotateCameraLeft?.();
+  const rotateRight = () => (window as unknown as { rotateCameraRight?: () => void }).rotateCameraRight?.();
   
   return (
     <>

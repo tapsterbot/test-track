@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -30,29 +30,7 @@ const CanvasDemo = () => {
   const [hazards, setHazards] = useState<TerrainHazard[]>([]);
   const [coordinates, setCoordinates] = useState({ x: 0, y: 0 });
 
-  useEffect(() => {
-    deployVehicles();
-  }, []);
-
-  useEffect(() => {
-    redrawCanvas();
-  }, [vehicles, hazards]);
-
-  const deployVehicles = () => {
-    const newVehicles: VehicleData[] = [];
-    for (let i = 0; i < 50; i++) {
-      newVehicles.push({
-        x: Math.random() * 600,
-        y: Math.random() * 400,
-        signalStrength: Math.random() * 0.8 + 0.2,
-        id: `unit-${i}`,
-        offline: Math.random() > 0.9
-      });
-    }
-    setVehicles(newVehicles);
-  };
-
-  const redrawCanvas = () => {
+  const redrawCanvas = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -118,7 +96,29 @@ const CanvasDemo = () => {
       ctx.lineTo(canvas.width, y);
       ctx.stroke();
     }
+  }, [vehicles, hazards]);
+
+  const deployVehicles = () => {
+    const newVehicles: VehicleData[] = [];
+    for (let i = 0; i < 50; i++) {
+      newVehicles.push({
+        x: Math.random() * 600,
+        y: Math.random() * 400,
+        signalStrength: Math.random() * 0.8 + 0.2,
+        id: `unit-${i}`,
+        offline: Math.random() > 0.9
+      });
+    }
+    setVehicles(newVehicles);
   };
+
+  useEffect(() => {
+    deployVehicles();
+  }, []);
+
+  useEffect(() => {
+    redrawCanvas();
+  }, [vehicles, hazards, redrawCanvas]);
 
   const handleCanvasClick = (event: React.MouseEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;

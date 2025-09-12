@@ -364,7 +364,7 @@ function SceneContent({
     position: THREE.Vector3;
     rotation: THREE.Euler;
     speed: number;
-    update: (controls: any, joystickData?: { angle: number; magnitude: number; forward?: number; turn?: number }, cameraMode?: 'orbit' | 'follow') => void;
+    update: (controls: Record<string, boolean>, joystickData?: { angle: number; magnitude: number; forward?: number; turn?: number }, cameraMode?: 'orbit' | 'follow') => void;
     getSpeed: () => number;
     reset: () => void;
   } | null>(null);
@@ -375,7 +375,7 @@ function SceneContent({
       position: new THREE.Vector3(-40, 1, 40),
       rotation: new THREE.Euler(0, 0, 0),
       speed: 0,
-      update: function(controls: any, joystickData?: { angle: number; magnitude: number; forward?: number; turn?: number }, cameraMode: 'orbit' | 'follow' = 'orbit') {
+      update: function(controls: Record<string, boolean>, joystickData?: { angle: number; magnitude: number; forward?: number; turn?: number }, cameraMode: 'orbit' | 'follow' = 'orbit') {
         const deltaTime = 1/60;
         const walls = [
           // Outer walls

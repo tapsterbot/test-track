@@ -1,6 +1,25 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
+// Extend types for fullscreen API
+interface ExtendedDocument extends Document {
+  webkitFullscreenEnabled?: boolean;
+  mozFullScreenEnabled?: boolean;
+  msFullscreenEnabled?: boolean;
+  webkitExitFullscreen?: () => Promise<void>;
+  mozCancelFullScreen?: () => Promise<void>;
+  msExitFullscreen?: () => Promise<void>;
+  webkitFullscreenElement?: Element | null;
+  mozFullScreenElement?: Element | null;
+  msFullscreenElement?: Element | null;
+}
+
+interface ExtendedElement extends Element {
+  webkitRequestFullscreen?: () => Promise<void>;
+  mozRequestFullScreen?: () => Promise<void>;
+  msRequestFullscreen?: () => Promise<void>;
+}
+
 export function useFullscreen() {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const { toast } = useToast();
@@ -9,9 +28,9 @@ export function useFullscreen() {
   const isAvailable = useCallback(() => {
     return !!(
       document.fullscreenEnabled ||
-      (document as any).webkitFullscreenEnabled ||
-      (document as any).mozFullScreenEnabled ||
-      (document as any).msFullscreenEnabled
+      (document as ExtendedDocument).webkitFullscreenEnabled ||
+      (document as ExtendedDocument).mozFullScreenEnabled ||
+      (document as ExtendedDocument).msFullscreenEnabled
     );
   }, []);
 
@@ -27,16 +46,16 @@ export function useFullscreen() {
     }
 
     try {
-      const element = document.documentElement;
+      const element = document.documentElement as ExtendedElement;
       
       if (element.requestFullscreen) {
         await element.requestFullscreen();
-      } else if ((element as any).webkitRequestFullscreen) {
-        await (element as any).webkitRequestFullscreen();
-      } else if ((element as any).mozRequestFullScreen) {
-        await (element as any).mozRequestFullScreen();
-      } else if ((element as any).msRequestFullscreen) {
-        await (element as any).msRequestFullscreen();
+      } else if (element.webkitRequestFullscreen) {
+        await element.webkitRequestFullscreen();
+      } else if (element.mozRequestFullScreen) {
+        await element.mozRequestFullScreen();
+      } else if (element.msRequestFullscreen) {
+        await element.msRequestFullscreen();
       }
 
       return true;
@@ -54,14 +73,15 @@ export function useFullscreen() {
   // Exit fullscreen mode
   const exitFullscreen = useCallback(async () => {
     try {
-      if (document.exitFullscreen) {
-        await document.exitFullscreen();
-      } else if ((document as any).webkitExitFullscreen) {
-        await (document as any).webkitExitFullscreen();
-      } else if ((document as any).mozCancelFullScreen) {
-        await (document as any).mozCancelFullScreen();
-      } else if ((document as any).msExitFullscreen) {
-        await (document as any).msExitFullscreen();
+      const extendedDoc = document as ExtendedDocument;
+      if (extendedDoc.exitFullscreen) {
+        await extendedDoc.exitFullscreen();
+      } else if (extendedDoc.webkitExitFullscreen) {
+        await extendedDoc.webkitExitFullscreen();
+      } else if (extendedDoc.mozCancelFullScreen) {
+        await extendedDoc.mozCancelFullScreen();
+      } else if (extendedDoc.msExitFullscreen) {
+        await extendedDoc.msExitFullscreen();
       }
 
       return true;
@@ -87,11 +107,12 @@ export function useFullscreen() {
 
   // Check current fullscreen state
   const checkFullscreenState = useCallback(() => {
+    const extendedDoc = document as ExtendedDocument;
     const fullscreenElement = 
-      document.fullscreenElement ||
-      (document as any).webkitFullscreenElement ||
-      (document as any).mozFullScreenElement ||
-      (document as any).msFullscreenElement;
+      extendedDoc.fullscreenElement ||
+      extendedDoc.webkitFullscreenElement ||
+      extendedDoc.mozFullScreenElement ||
+      extendedDoc.msFullscreenElement;
     
     // Simply check if any element is in fullscreen mode
     setIsFullscreen(!!fullscreenElement);

@@ -127,14 +127,14 @@ export function VirtualJoystick({ onControlChange, isActive, cameraMode = 'orbit
     if (isDragging) {
       document.addEventListener('mousemove', handleMouseMove);
       document.addEventListener('mouseup', handleMouseUp);
-      document.addEventListener('touchmove', handleTouchMove as any);
+      document.addEventListener('touchmove', handleTouchMove as EventListener);
       document.addEventListener('touchend', handleEnd);
     }
 
     return () => {
       document.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseup', handleMouseUp);
-      document.removeEventListener('touchmove', handleTouchMove as any);
+      document.removeEventListener('touchmove', handleTouchMove as EventListener);
       document.removeEventListener('touchend', handleEnd);
     };
   }, [isDragging, handleMove, handleEnd, handleTouchMove]);
