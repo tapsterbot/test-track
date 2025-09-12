@@ -19,7 +19,7 @@ const Index = () => {
     "/button-demo", "/text-input-demo", "/login-demo", "/dropdown-demo", 
     "/checkbox-radio-demo", "/table-demo", "/modal-demo", "/alert-demo", 
     "/file-upload-demo", "/drag-drop-demo", "/frames-demo", "/dynamic-demo", 
-    "/canvas-demo", "/multi-window-demo", "/advanced-button-demo"
+    "/canvas-demo", "/multi-window-demo", "/advanced-button-demo", "/websocket-demo"
   ];
 
   const demoPages = [
@@ -213,12 +213,12 @@ const Index = () => {
     elements: ["three.js", "3D chess logic", "multi-level gameplay", "orbit controls", "game state management"],
     implemented: true
   }, {
-    title: "WebSocket & Real-time Demo",
+    title: "Mempool WebSocket Demo",
     path: "/websocket-demo",
-    description: "Test WebSocket connections, real-time updates, and live data streams",
+    description: "Real-time Bitcoin network data via mempool.space WebSocket API",
     difficulty: "Advanced",
-    elements: ["WebSocket", "real-time data", "connection handling", "message queues", "live updates"],
-    implemented: false
+    elements: ["WebSocket", "real-time data", "connection handling", "live updates", "Bitcoin data"],
+    implemented: true
   }];
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {

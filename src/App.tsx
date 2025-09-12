@@ -23,6 +23,7 @@ import AdvancedButtonDemo from "./pages/AdvancedButtonDemo";
 import CommsTarget from "./pages/CommsTarget";
 import VehicleSimulator from "./pages/VehicleSimulator";
 import ThreeDChess from "./pages/ThreeDChess";
+import MempoolDemo from "./pages/MempoolDemo";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 
@@ -54,6 +55,7 @@ const App = () => (
           <Route path="/advanced-button-demo" element={<AdvancedButtonDemo />} />
           <Route path="/vehicle-simulator" element={<VehicleSimulator />} />
           <Route path="/3d-chess" element={<ThreeDChess />} />
+          <Route path="/websocket-demo" element={<MempoolDemo />} />
             <Route path="/comms-target" element={<CommsTarget />} />
           <Route path="/about" element={<About />} />
           
