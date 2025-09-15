@@ -157,7 +157,7 @@ const DynamicDemo = () => {
   return (
     <div className="min-h-screen bg-background">
       <ModuleHeader 
-        moduleNumber="012"
+        moduleNumber="013"
         title="DYNAMIC CONTENT DEMO"
         description="REAL-TIME ALIEN INTELLIGENCE MONITORING"
       />

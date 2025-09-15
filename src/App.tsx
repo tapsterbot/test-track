@@ -20,6 +20,7 @@ import DynamicDemo from "./pages/DynamicDemo";
 import CanvasDemo from "./pages/CanvasDemo";
 import MultiWindowDemo from "./pages/MultiWindowDemo";
 import AdvancedButtonDemo from "./pages/AdvancedButtonDemo";
+import DatePickerDemo from "./pages/DatePickerDemo";
 import CommsTarget from "./pages/CommsTarget";
 import VehicleSimulator from "./pages/VehicleSimulator";
 import ThreeDChess from "./pages/ThreeDChess";
@@ -52,6 +53,7 @@ const App = () => (
           <Route path="/canvas-demo" element={<CanvasDemo />} />
           <Route path="/multi-window-demo" element={<MultiWindowDemo />} />
           <Route path="/advanced-button-demo" element={<AdvancedButtonDemo />} />
+          <Route path="/date-picker-demo" element={<DatePickerDemo />} />
           <Route path="/vehicle-simulator" element={<VehicleSimulator />} />
           <Route path="/3d-chess" element={<ThreeDChess />} />
             <Route path="/comms-target" element={<CommsTarget />} />

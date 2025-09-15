@@ -19,7 +19,7 @@ const Index = () => {
     "/button-demo", "/text-input-demo", "/login-demo", "/dropdown-demo", 
     "/checkbox-radio-demo", "/table-demo", "/modal-demo", "/alert-demo", 
     "/file-upload-demo", "/drag-drop-demo", "/frames-demo", "/dynamic-demo", 
-    "/canvas-demo", "/multi-window-demo", "/advanced-button-demo"
+    "/canvas-demo", "/multi-window-demo", "/advanced-button-demo", "/date-picker-demo"
   ];
 
   const demoPages = [
@@ -88,6 +88,13 @@ const Index = () => {
     description: "Practice file selection and upload functionality",
     difficulty: "Intermediate",
     elements: ["file inputs", "file upload", "file validation"],
+    implemented: true
+  }, {
+    title: "Date Picker Demo",
+    path: "/date-picker-demo",
+    description: "Test date selection, range picking, and calendar interactions",
+    difficulty: "Intermediate",
+    elements: ["date pickers", "calendar popups", "date ranges", "form integration", "date validation"],
     implemented: true
   },
   // Advanced Elements

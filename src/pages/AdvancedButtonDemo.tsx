@@ -298,7 +298,7 @@ const AdvancedButtonDemo = () => {
   return (
     <div className="min-h-screen bg-background">
       <ModuleHeader 
-        moduleNumber="015"
+        moduleNumber="016"
         title="ADVANCED BUTTON CLICKING"
         description="AUTONOMOUS NAVIGATION CHALLENGES"
       />
