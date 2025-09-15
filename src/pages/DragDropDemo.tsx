@@ -115,7 +115,7 @@ const DragDropDemo = () => {
   return (
     <div className="min-h-screen bg-background">
       <ModuleHeader 
-        moduleNumber="010"
+        moduleNumber="011"
         title="DRAG & DROP DEMO"
         description="DIMENSIONAL ARRANGEMENT PROTOCOLS"
       />
